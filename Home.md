@@ -5,12 +5,39 @@ Deploy it on Docker
 This function is maintained by FAN VINGA.
 
 Guide
+
+一键部署到 Docker
+向导
 docker run -d \
-           -e HOST_KEY=Replace_This_with_Your_Partner_API_KEY   \
-           -e HOST_MAIL=Replace_This_with_Your_Partner_Email    \
-           -e TITLE=Replace_This_With_Title_You_Want            \
-           -p Replace_This_with_Your_Port:80                    \
+           -e HOST_KEY=填写你自己的 Partner API Key \
+           -e HOST_MAIL=填写你自己的 Partner 邮箱    \
+           -e TITLE=填写自定义标题                   \
+           -p 8888:80                             \
            ze3kr/cloudflare
+只需用你自己的相关信息替换环境变量然后运行即可！  -p 8888:80 指将容器的80端口映射到宿主机的8888端口
+
+
+Docker Tags
+stable: 最新一个 Releases 的版本
+latest: 默认，master 分支下最新的版本
+dev: develop 分支下的版本（不推荐）
+Docker 环境配置
+如果你还没有 Docker，你可以考虑使用以下脚本安装
+
+curl -sSL https://get.docker.com/ | sh
+手动安装
+需求
+PHP 7.0+ (需要 cURL, APCu Cache, JSON 和 Gettext 插件)
+网页服务器 (Nginx, Apache, 等)
+Cloudflare Partner 账户
+配置
+只需要拷贝 config.example.php 到 config.php，然后对其编辑即可。为了方便使用，config.php 也可以放置于上级目录 (优先)。
+
+中文支持
+本自动根据浏览器语言偏好选择语言。如果出现安装后无法显示中文的问题，请尝试安装 zh_CN.UTF-8 语言包。已知 Ubuntu 操作系统下存在此问题，通过以下命令可以解决。
+
+sudo locale-gen zh_CN.UTF-8
+
 Just replace the environment variable with yours then run!
 
 Docker Tags
